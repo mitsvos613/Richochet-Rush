@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8dfc7" />
+    <meta name="description" content="A fast, bank-shot delivery arcade game." />
+    <title>Ricochet Rush</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Ricochet Rush home"><span class="brand-mark">R</span><span>RICOCHET <b>RUSH</b></span></a>
+        <div class="topbar-actions">
+          <span class="run-label"><i></i><span id="arena-name">01 / THE FIRST BANK</span></span>
+          <span class="cash-readout" aria-label="Cash balance"><span aria-hidden="true">$</span><strong id="cash-value">120</strong></span>
+          <button class="garage-button" id="garage-button" type="button" aria-haspopup="dialog" aria-expanded="false">GARAGE</button>
+          <button class="icon-button" id="mute-button" type="button" aria-label="Mute audio" title="Mute audio (M)"><span aria-hidden="true">♪</span></button>
+          <button class="icon-button" id="restart-button" type="button" aria-label="Restart run" title="Restart run (R)"><span aria-hidden="true">↻</span></button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="play-column" aria-label="Game">
+          <div class="game-frame" id="game-frame">
+            <canvas id="game-canvas" aria-label="Ricochet Rush game arena"></canvas>
+            <div class="hud" id="hud" aria-live="polite">
+              <div class="hud-stats">
+                <div><span class="hud-eyebrow">FUSE</span><strong id="fuse-value">16.0<span>s</span></strong></div>
+                <div><span class="hud-eyebrow">BANKS</span><strong id="multiplier-value">x1</strong></div>
+                <div><span class="hud-eyebrow">DELIVERED</span><strong id="deliveries-value">0 / 2</strong></div>
+                <div><span class="hud-eyebrow">SCORE</span><strong id="score-value">00000</strong></div>
+                <div><span class="hud-eyebrow">BEST</span><strong id="best-value">00000</strong></div>
+              </div>
+            </div>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-content">
+                <span class="overlay-kicker" id="overlay-kicker">COURIER / ROUTE 01</span>
+                <h1 id="overlay-title">BANK IT.<br /><em>BEAT THE FUSE.</em></h1>
+                <p id="overlay-copy">One shot. One drop. No brakes.</p>
+                <button class="primary-button" id="overlay-button" type="button"><span>RUN IT</span><span aria-hidden="true">↗</span></button>
+                <button class="rewarded-button" id="rewarded-button" type="button" hidden>WATCH FOR +5s FUSE</button>
+                <div class="overlay-hint" id="overlay-hint">DRAG + RELEASE  /  WASD + SPACE</div>
+              </div>
+            </div>
+            <div class="garage-overlay is-hidden" id="garage-overlay">
+              <section class="garage-panel" role="dialog" aria-modal="true" aria-labelledby="garage-title">
+                <header class="garage-heading">
+                  <div><span class="overlay-kicker">SERVICE BAY / 04</span><h2 id="garage-title">THE GARAGE</h2></div>
+                  <button class="icon-button garage-close" id="garage-close" type="button" aria-label="Close garage">×</button>
+                </header>
+                <p class="garage-intro">Tune the rig. Take the route.</p>
+                <div class="garage-upgrades" id="garage-upgrades"></div>
+                <div class="garage-footer">
+                  <div><strong>OVERCLOCK</strong><span>Less fuse. Bigger payouts.</span></div>
+                  <button class="overclock-toggle" id="overclock-toggle" type="button" aria-pressed="false">OFF</button>
+                </div>
+                <div class="route-medals" id="route-medals" aria-label="Route par medals"></div>
+                <div class="garage-hint">ESC CLOSES  ·  R RESTARTS ANYTIME</div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
